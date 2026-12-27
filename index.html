@@ -3262,6 +3262,167 @@
       border-radius: 9999px !important;
     }
 
+
+    /* ==================== MULTI-SCREEN RESPONSIVE SHELL (320px TO ULTRAWIDE) ==================== */
+    .climio-app-shell {
+      width: 100%;
+      max-width: 100% !important;
+      margin: 0 auto;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    /* Fluid 4-col (mobile) -> 8-col (tablet) -> 12-col (desktop) grid */
+    .climio-app-shell .aether-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      --row-height: 152px;
+      grid-auto-rows: var(--row-height);
+      grid-auto-flow: dense;
+    }
+
+    /* Ultra-small phones (< 360px) */
+    @media (max-width: 359px) {
+      .climio-app-shell .aether-grid {
+        --row-height: 138px;
+        gap: 10px !important;
+      }
+      #dashboardMain,
+      #viewCustomize,
+      #viewSettings {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      .climio-hero-temp {
+        font-size: 3.6rem !important;
+      }
+    }
+
+    /* Tablet (640px – 1023px): 8-column responsive dashboard */
+    @media (min-width: 640px) {
+      .climio-app-shell {
+        max-width: 860px !important;
+      }
+      .climio-app-shell .aether-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+        --row-height: 164px;
+      }
+      .climio-hero-stage {
+        border-radius: 30px !important;
+        margin: 14px 20px 18px !important;
+        min-height: 348px !important;
+      }
+      .climio-hero-scene-bg .climio-scene-cat {
+        transform: translateX(21%) translateY(4%) scale(1.16) !important;
+      }
+      #viewHome .climio-seg-track,
+      #viewCustomize .climio-seg-track {
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      /* Settings & Customize multi-column polish on tablet+ */
+      #viewSettings {
+        display: none;
+      }
+      #viewSettings.is-active {
+        display: block;
+      }
+    }
+
+    /* Desktop & Laptop (1024px+): 12-column responsive dashboard + floating pill tabbar */
+    @media (min-width: 1024px) {
+      .climio-app-shell {
+        max-width: 1180px !important;
+        padding-bottom: 104px;
+      }
+      .climio-app-shell .aether-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        --row-height: 172px;
+      }
+      .climio-hero-stage {
+        border-radius: 34px !important;
+        margin: 18px 20px 20px !important;
+        min-height: 368px !important;
+      }
+      .climio-hero {
+        padding: 24px 32px 38px !important;
+      }
+      .climio-home-header {
+        padding: 20px 32px 6px !important;
+      }
+      .climio-hero-scene-bg .climio-scene-cat {
+        transform: translateX(24%) translateY(3%) scale(1.18) !important;
+      }
+      .climio-tabbar {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 16px !important;
+        transform: translateX(-50%);
+        width: min(420px, calc(100vw - 32px));
+        border-radius: 24px !important;
+        border: 1px solid var(--border-subtle) !important;
+        padding-bottom: 0 !important;
+        box-shadow: 0 12px 34px rgba(15, 18, 42, 0.14) !important;
+      }
+      html[data-color-scheme="dark"] .climio-tabbar {
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48) !important;
+      }
+      .climio-live-pill {
+        bottom: 92px !important;
+      }
+    }
+
+    /* Ultrawide (1440px+) */
+    @media (min-width: 1440px) {
+      .climio-app-shell {
+        max-width: 1340px !important;
+      }
+      .climio-app-shell .aether-grid {
+        --row-height: 178px;
+      }
+    }
+
+    /* ==================== COMPLETE 18-WIDGET CONTAINER-AWARE POLISH ==================== */
+    /* Prevent any widget content from ever escaping or overlapping its glass boundaries */
+    .widget-card {
+      min-width: 0;
+      min-height: 0;
+    }
+    .widget-card[data-w-size="micro"] {
+      padding: 8px 6px !important;
+    }
+    .widget-card[data-w-size="micro"] .w-micro-only {
+      width: 100%;
+      height: 100%;
+    }
+    /* Monthly Calendar compact & short heights */
+    .widget-card[data-widget-type="monthlyCalendar"][data-w-size="small"] .climio-cal-grid {
+      gap: 2px;
+    }
+    .widget-card[data-widget-type="monthlyCalendar"][data-w-compact-h="1"] .p-2\.5.rounded-2xl {
+      display: none !important;
+    }
+    /* Alerts compact height */
+    .widget-card[data-widget-type="alerts"][data-w-size="small"] p {
+      display: none !important;
+    }
+    /* Moon compact */
+    .widget-card[data-widget-type="moon"][data-w-size="small"] .text-base {
+      font-size: 0.85rem !important;
+    }
+    /* AQI compact */
+    .widget-card[data-widget-type="aqi"][data-w-size="small"] .text-3xl {
+      font-size: 1.75rem !important;
+    }
+    /* RealFeel & Current compact */
+    .widget-card[data-widget-type="realfeel"][data-w-size="small"] .w-big-num {
+      font-size: 1.85rem !important;
+    }
+    /* Temperature Graph compact */
+    .widget-card[data-widget-type="tempGraph"][data-w-size="small"] .px-2\.5 {
+      display: none !important;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-violet-500/30">
@@ -3447,9 +3608,9 @@
       <!-- Inline Widget Library (All 15 Widgets) -->
       <div class="mb-2 flex items-center justify-between">
         <h2 class="font-display font-bold text-[16px]">Widget Library</h2>
-        <span class="text-xs font-medium" style="color: var(--text-muted);">15 live blocks</span>
+        <span class="text-xs font-medium" style="color: var(--text-muted);">18 live blocks</span>
       </div>
-      <div id="widgetLibraryGrid" class="grid grid-cols-1 gap-3 pb-4"></div>
+      <div id="widgetLibraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pb-4"></div>
     </section>
 
     <!-- ==================== TAB 3: SETTINGS VIEW ==================== -->
@@ -6503,7 +6664,37 @@
 
     /* ==================== COLLISION-FREE SNAP-GRID LAYOUT ENGINE ==================== */
     function getGridCols() {
+      const vw = window.innerWidth || 1024;
+      if (vw >= 1024) return 12;
+      if (vw >= 640) return 8;
       return 4;
+    }
+
+    function adaptWidgetsForViewport(widgets, targetCols) {
+      if (!Array.isArray(widgets) || !widgets.length) return;
+      const prevCols = widgets._cols || 4;
+      if (prevCols === targetCols) return;
+
+      // Preserve original 4-col / native proportions cleanly across breakpoints
+      widgets.forEach(w => {
+        if (w._origCols === undefined) {
+          w._origCols = prevCols;
+          w._origW = w.w;
+          w._origX = w.x || 0;
+        }
+        const ratio = targetCols / (w._origCols || 4);
+        // Smart desktop/tablet pairing for default full-width cards so they don't overstretch
+        const isPairable = ['metrics', 'aqi', 'daily', 'rain', 'monthlyCalendar', 'monthlySummary'].includes(w.type);
+        if (targetCols >= 8 && w._origCols === 4 && w._origW === 4 && isPairable) {
+          w.w = targetCols / 2;
+          w.x = (w.type === 'aqi' || w.type === 'rain' || w.type === 'monthlySummary') ? targetCols / 2 : 0;
+        } else {
+          w.w = Math.max(1, Math.min(targetCols, Math.round(w._origW * ratio)));
+          w.x = Math.max(0, Math.min(targetCols - w.w, Math.round(w._origX * ratio)));
+        }
+      });
+      widgets._cols = targetCols;
+      resolveGridCollisions(widgets, targetCols);
     }
 
     function rectsOverlap(a, b) {
@@ -6871,6 +7062,7 @@
       grid.querySelectorAll('.climio-scene-wrap').forEach(sw => cleanupMascotScene(sw));
 
       const viewportCols = getGridCols();
+      adaptWidgetsForViewport(state.widgets, viewportCols);
       resolveGridCollisions(state.widgets, viewportCols);
       const tbTitle = document.getElementById('editToolbarTitle');
       if (tbTitle) tbTitle.textContent = `Editing ${state.homeRange.charAt(0).toUpperCase() + state.homeRange.slice(1)} Layout`;
@@ -7139,6 +7331,12 @@
 
             if (commit) {
               resolveGridCollisions(state.widgets, cols, null);
+              state.widgets._cols = cols;
+              state.widgets.forEach(item => {
+                item._origCols = cols;
+                item._origW = item.w;
+                item._origX = item.x || 0;
+              });
               saveState();
               renderDashboard();
             } else {
@@ -7212,31 +7410,34 @@
         const h = cardH || hw.offsetHeight;
         if (!w || !h) return;
 
+        // Pure container-pixel responsive tiers (works identically across 4-col mobile, 8-col tablet & 12-col desktop)
         let tier = 'large';
-        if (cardCols <= 1 || w < 135 || h < 92) tier = 'micro';
-        else if (cardCols === 2 || w < 255) tier = 'small';
-        else if (cardCols === 3 || w < 360) tier = 'medium';
+        if (w < 150 || h < 96) tier = 'micro';
+        else if (w < 268) tier = 'small';
+        else if (w < 395) tier = 'medium';
 
-        const compactH = h < 185 ? '1' : '0';
-        const maxCount = tier === 'micro' ? (cardRows >= 2 ? 3 : 1) : tier === 'small' ? 3 : 12;
+        const compactH = h < 178 ? '1' : '0';
+        const isTall = h >= 245 ? '1' : '0';
+        const maxCount = tier === 'micro' ? (isTall === '1' ? 3 : 1) : tier === 'small' ? 3 : 12;
         const selIdx = Math.max(0, parseInt(hw.dataset.selectedHour || '0', 10) || 0);
 
-        if (hw._lastTier === tier && hw._lastCompactH === compactH && hw._lastMaxCount === maxCount && hw._lastSelIdx === selIdx) {
+        if (hw._lastTier === tier && hw._lastCompactH === compactH && hw._lastTall === isTall && hw._lastMaxCount === maxCount && hw._lastSelIdx === selIdx) {
           return;
         }
         hw._lastTier = tier;
         hw._lastCompactH = compactH;
+        hw._lastTall = isTall;
         hw._lastMaxCount = maxCount;
         hw._lastSelIdx = selIdx;
 
         hw.dataset.hourlySize = tier;
         hw.dataset.hourlyCompactH = compactH;
-        hw.dataset.hourlyTall = cardRows >= 2 ? '1' : '0';
+        hw.dataset.hourlyTall = isTall;
 
         const items = Array.from(hw.querySelectorAll('.hourly-item'));
         const safeSel = Math.max(0, Math.min(items.length - 1, selIdx));
 
-        if (tier === 'micro' && cardRows < 2) {
+        if (tier === 'micro' && isTall !== '1') {
           items.forEach((el, idx) => {
             el.dataset.hiddenHour = idx === safeSel ? '0' : '1';
           });
@@ -7253,7 +7454,7 @@
         if (scroller && scroller._syncHourlyThumb) scroller._syncHourlyThumb();
       };
 
-      // Unified Border-Box ResizeObserver for ALL widget types (1x1 through 4x4, zero flicker)
+      // Unified Border-Box ResizeObserver for ALL 18 widget types across every screen & grid size
       if (window._climioWidgetRO) {
         window._climioWidgetRO.disconnect();
       }
@@ -7273,22 +7474,24 @@
         if (type === 'hourly') {
           const hw = card.querySelector('[data-hourly-widget]');
           if (hw) applyHourlyResponsiveLayout(hw, w, h, cols, rows);
-          card.dataset.wSize = cols <= 1 ? 'micro' : cols === 2 ? 'small' : cols === 3 ? 'medium' : 'large';
+          card.dataset.wSize = w < 150 || h < 96 ? 'micro' : w < 268 ? 'small' : w < 395 ? 'medium' : 'large';
           return;
         }
         if (type === 'illustration') return;
 
+        // Container-pixel aware responsive tiering (handles 320px phones up to 1440px+ ultrawides)
         let tier = 'large';
-        if (cols <= 1 || w < 135 || h < 96) tier = 'micro';
-        else if (cols === 2 || w < 255) tier = 'small';
-        else if (cols === 3 || w < 360) tier = 'medium';
+        if (w < 150 || h < 102) tier = 'micro';
+        else if (w < 268) tier = 'small';
+        else if (w < 395) tier = 'medium';
 
-        const compactH = h < 210 ? '1' : '0';
+        const compactH = h < 192 ? '1' : '0';
+        const veryShort = h < 142 ? '1' : '0';
         const maxDays = type === 'daily'
-          ? (tier === 'micro' ? 1 : Math.max(2, Math.min(7, Math.floor((h - 46) / 34))))
+          ? (tier === 'micro' ? 1 : Math.max(2, Math.min(7, Math.floor((h - 46) / 31))))
           : 0;
         const maxCities = type === 'cities'
-          ? (tier === 'micro' ? 1 : tier === 'small' ? Math.max(2, Math.min(4, Math.floor((h - 48) / 38))) : 8)
+          ? (tier === 'micro' ? 1 : tier === 'small' ? Math.max(2, Math.min(4, Math.floor((h - 48) / 36))) : 8)
           : 0;
         const rowBudget = type === 'daily' ? maxDays : type === 'cities' ? maxCities : 0;
 
@@ -7506,6 +7709,13 @@
             handle.removeEventListener('pointermove', onMove);
             handle.removeEventListener('pointerup', onUp);
             handle.removeEventListener('pointercancel', onUp);
+            const finalCols = getGridCols();
+            state.widgets._cols = finalCols;
+            state.widgets.forEach(item => {
+              item._origCols = finalCols;
+              item._origW = item.w;
+              item._origX = item.x || 0;
+            });
             saveState();
             renderDashboard();
           };
