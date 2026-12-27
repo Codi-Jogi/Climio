@@ -1003,23 +1003,7 @@
       font-weight: 700;
     }
 
-    /* CSS Container Query fallback for instant first-paint alignment */
-    @container hourly (max-width: 599px) {
-      .hourly-subtitle { display: none; }
-    }
-    @container hourly (max-width: 359px) {
-      .hourly-precip, .hourly-scroll-track { display: none; }
-      .hourly-scroll { overflow: hidden; }
-      .hourly-item { min-width: 0; flex: 1 1 0; padding: 6px 2px; gap: 4px; }
-      .hourly-time { font-size: 10px; }
-      .hourly-icon { width: 16px; height: 16px; }
-      .hourly-temp { font-size: 13px; }
-    }
-    @container hourly (max-width: 189px) {
-      .hourly-header, .hourly-time, .hourly-precip, .hourly-scroll-track { display: none; }
-      .hourly-item { border: none; background: transparent; box-shadow: none; padding: 4px; }
-      .hourly-temp { font-size: 19px; font-weight: 700; }
-    }
+    /* Hourly container queries consolidated below */
 
     /* ==================== GLOBAL 15-WIDGET RESPONSIVE SYSTEM ==================== */
     .widget-card[data-widget-type]:not([data-widget-type="illustration"]) {
@@ -2555,52 +2539,7 @@
       color: #FFFFFF;
     }
 
-    /* ==================== ENLARGED, HIGH-VISIBILITY HOURLY FORECAST ==================== */
-    .hourly-widget {
-      gap: 8px;
-    }
-    .hourly-scroll {
-      gap: 10px;
-      padding: 4px 2px 6px;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-    }
-    .hourly-item {
-      min-width: 82px;
-      flex: 0 0 82px;
-      padding: 12px 10px;
-      gap: 7px;
-      border-radius: 22px;
-      scroll-snap-align: start;
-      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .hourly-item .hourly-time {
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .hourly-item .hourly-icon {
-      width: 26px;
-      height: 26px;
-    }
-    .hourly-item .hourly-temp {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .hourly-item .hourly-precip {
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .hourly-widget[data-hourly-size="medium"] .hourly-item {
-      min-width: 78px;
-      flex: 0 0 78px;
-      padding: 11px 8px;
-      gap: 6px;
-      border-radius: 20px;
-    }
-    .hourly-widget[data-hourly-size="medium"] .hourly-icon { width: 24px; height: 24px; }
-    .hourly-widget[data-hourly-size="medium"] .hourly-temp { font-size: 17px; }
-    .hourly-widget[data-hourly-size="medium"] .hourly-time { font-size: 12px; }
+
 
     /* ==================== LIQUID MOTION WIDGET EDITOR & SNAP-GRID ==================== */
     .widget-card {
@@ -2997,115 +2936,358 @@
     body.anim-off .wi-anim-bolt,
     body.anim-off .wi-anim-sun { animation: none !important; }
 
-    /* ==================== ZERO-COLLISION HOURLY FORECAST LAYOUT ==================== */
+    /* ==================== AUTHORITATIVE CONTAINER-AWARE HOURLY FORECAST ==================== */
+    .widget-card[data-widget-type="hourly"] {
+      padding: 14px 16px;
+    }
+    .widget-card[data-widget-type="hourly"][data-w-size="small"] {
+      padding: 12px 12px !important;
+    }
+    .widget-card[data-widget-type="hourly"][data-w-size="micro"] {
+      padding: 8px 8px !important;
+    }
+
     .hourly-widget {
-      gap: 6px !important;
+      container-type: size;
+      container-name: hourly;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .hourly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+    .hourly-list-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
     }
     .hourly-scroll {
-      align-items: stretch !important;
-      gap: 8px !important;
-      padding: 2px 2px 4px !important;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 4px;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 4px 6px;
+      min-width: 0;
+      min-height: 0;
+      scrollbar-width: none;
     }
+    .hourly-scroll::-webkit-scrollbar { display: none; }
+
+    /* Predictable cell grid: dedicated non-overlapping slots for time, icon, temp, precip & optional condition */
     .hourly-item {
-      display: grid !important;
-      grid-template-rows: 14px 28px 20px 13px;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
       align-items: center;
       justify-items: center;
       align-content: center;
-      row-gap: 4px !important;
-      padding: 8px 6px !important;
-      min-width: 72px !important;
-      flex: 0 0 72px !important;
-      height: auto !important;
-      border-radius: 20px !important;
+      row-gap: 3px;
+      padding: 7px 6px;
+      min-width: 72px;
+      flex: 0 0 72px;
+      min-height: 0;
+      border-radius: 18px;
+      scroll-snap-align: start;
       overflow: hidden;
     }
     .hourly-icon-box {
-      width: 28px;
-      height: 28px;
-      flex: 0 0 28px;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       overflow: visible;
     }
     .hourly-icon-box svg.climio-wi {
-      width: 26px !important;
-      height: 26px !important;
-      display: block !important;
+      width: 24px;
+      height: 24px;
+      display: block;
       flex-shrink: 0;
     }
     .hourly-item .hourly-time {
-      font-size: 11px !important;
-      line-height: 14px !important;
-      font-weight: 600 !important;
+      font-size: 11px;
+      line-height: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .hourly-item .hourly-temp {
-      font-size: 15px !important;
-      line-height: 20px !important;
-      font-weight: 700 !important;
+      font-size: 15px;
+      line-height: 18px;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .hourly-item .hourly-precip {
-      font-size: 10px !important;
-      line-height: 13px !important;
-      font-weight: 600 !important;
+      font-size: 10px;
+      line-height: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hourly-item .hourly-cond {
+      display: none;
+      font-size: 9.5px;
+      line-height: 12px;
+      opacity: 0.72;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    /* Hourly Medium (3x1) */
+    /* Large + Tall (e.g. 4x2+): show optional supporting condition text */
+    .hourly-widget[data-hourly-size="large"][data-hourly-tall="1"] .hourly-item {
+      min-width: 82px;
+      flex: 0 0 82px;
+      padding: 10px 7px;
+      row-gap: 5px;
+      border-radius: 20px;
+    }
+    .hourly-widget[data-hourly-size="large"][data-hourly-tall="1"] .hourly-cond {
+      display: block;
+    }
+
+    /* Compact height guard: prevents bottom clipping on 1-row mobile heights */
+    .hourly-widget[data-hourly-compact-h="1"] .hourly-item {
+      padding: 5px 5px;
+      row-gap: 2px;
+    }
+    .hourly-widget[data-hourly-compact-h="1"] .hourly-icon-box {
+      width: 22px;
+      height: 22px;
+    }
+    .hourly-widget[data-hourly-compact-h="1"] .hourly-icon-box svg.climio-wi {
+      width: 20px;
+      height: 20px;
+    }
+    .hourly-widget[data-hourly-very-short="1"] .hourly-precip {
+      display: none;
+    }
+
+    /* Medium Tier (275px - 439px): comfortable pills, smooth horizontal scroll, hide subtitle */
+    .hourly-widget[data-hourly-size="medium"] .hourly-subtitle {
+      display: none;
+    }
+    .hourly-widget[data-hourly-size="medium"] .hourly-scroll {
+      gap: 6px;
+      padding: 2px 2px 5px;
+    }
     .hourly-widget[data-hourly-size="medium"] .hourly-item {
-      min-width: 66px !important;
-      flex: 0 0 66px !important;
-      padding: 7px 5px !important;
-      grid-template-rows: 13px 22px 18px 12px;
-      row-gap: 3px !important;
+      min-width: 64px;
+      flex: 0 0 64px;
+      padding: 6px 5px;
+      row-gap: 3px;
+      border-radius: 16px;
     }
-    .hourly-widget[data-hourly-size="medium"] .hourly-icon-box { width: 22px; height: 22px; }
-    .hourly-widget[data-hourly-size="medium"] .hourly-icon-box svg { width: 18px !important; height: 18px !important; }
+    .hourly-widget[data-hourly-size="medium"] .hourly-icon-box {
+      width: 22px;
+      height: 22px;
+    }
+    .hourly-widget[data-hourly-size="medium"] .hourly-icon-box svg.climio-wi {
+      width: 20px;
+      height: 20px;
+    }
+    .hourly-widget[data-hourly-size="medium"] .hourly-time { font-size: 10.5px; }
+    .hourly-widget[data-hourly-size="medium"] .hourly-temp { font-size: 14px; }
 
-    /* Hourly Small (2x1 / 2x2): 3 evenly distributed columns, zero overflow */
+    /* Small Tier (2x1: 148px - 274px, short): prioritize time + icon + temp with smooth horizontal scroll */
+    .hourly-widget[data-hourly-size="small"] {
+      gap: 4px;
+    }
+    .hourly-widget[data-hourly-size="small"] .hourly-subtitle,
+    .hourly-widget[data-hourly-size="small"] .hourly-precip {
+      display: none;
+    }
+    .hourly-widget[data-hourly-size="small"] .hourly-title {
+      font-size: 10.5px;
+    }
     .hourly-widget[data-hourly-size="small"] .hourly-scroll {
-      overflow: hidden !important;
-      gap: 4px !important;
-      padding: 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 6px;
+      padding: 2px 2px 5px;
+      justify-content: flex-start;
     }
     .hourly-widget[data-hourly-size="small"] .hourly-item {
-      min-width: 0 !important;
-      flex: 1 1 0 !important;
-      grid-template-rows: 12px 20px 16px;
-      row-gap: 4px !important;
-      padding: 6px 2px !important;
-      border-radius: 14px !important;
+      min-width: 58px;
+      flex: 0 0 58px;
+      padding: 6px 4px;
+      row-gap: 3px;
+      border-radius: 14px;
     }
-    .hourly-widget[data-hourly-size="small"] .hourly-icon-box { width: 20px; height: 20px; }
-    .hourly-widget[data-hourly-size="small"] .hourly-icon-box svg { width: 16px !important; height: 16px !important; }
-    .hourly-widget[data-hourly-size="small"] .hourly-time { font-size: 9.5px !important; }
-    .hourly-widget[data-hourly-size="small"] .hourly-temp { font-size: 13px !important; }
+    .hourly-widget[data-hourly-size="small"] .hourly-icon-box {
+      width: 20px;
+      height: 20px;
+    }
+    .hourly-widget[data-hourly-size="small"] .hourly-icon-box svg.climio-wi {
+      width: 19px;
+      height: 19px;
+    }
+    .hourly-widget[data-hourly-size="small"] .hourly-time { font-size: 10px; line-height: 12px; }
+    .hourly-widget[data-hourly-size="small"] .hourly-temp { font-size: 13.5px; line-height: 16px; }
 
-    /* Hourly Micro (1x1): Clean centered icon + temperature; 1x2: vertical stack of 3 hours */
-    .hourly-widget[data-hourly-size="micro"] .hourly-scroll {
-      overflow: hidden !important;
-      justify-content: center !important;
-      padding: 0 !important;
-      gap: 4px !important;
-    }
-    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-scroll {
-      flex-direction: column !important;
-      align-items: stretch !important;
+    /* Small + Tall (2x2+): clean vertical list using full height with time, icon, precip & temp */
+    .hourly-widget[data-hourly-size="small"][data-hourly-tall="1"] .hourly-scroll {
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      gap: 5px;
+      padding: 2px;
       width: 100%;
+      height: 100%;
+    }
+    .hourly-widget[data-hourly-size="small"][data-hourly-tall="1"] .hourly-scroll-track {
+      display: none;
+    }
+    .hourly-widget[data-hourly-size="small"][data-hourly-tall="1"] .hourly-item {
+      flex: 0 0 auto;
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: 40px 24px 1fr auto;
+      column-gap: 6px;
+      row-gap: 0;
+      justify-items: start;
+      padding: 6px 8px;
+      border-radius: 12px;
+    }
+    .hourly-widget[data-hourly-size="small"][data-hourly-tall="1"] .hourly-precip {
+      display: inline-flex;
+      justify-self: end;
+      opacity: 0.78;
+    }
+    .hourly-widget[data-hourly-size="small"][data-hourly-tall="1"] .hourly-temp {
+      justify-self: end;
+    }
+
+    /* Micro Tier (1x1): centered single-hour icon + temp (+ compact time when height allows) */
+    .hourly-widget[data-hourly-size="micro"] {
+      gap: 2px;
+      justify-content: center;
+      align-items: center;
+    }
+    .hourly-widget[data-hourly-size="micro"] .hourly-header,
+    .hourly-widget[data-hourly-size="micro"] .hourly-precip,
+    .hourly-widget[data-hourly-size="micro"] .hourly-scroll-track {
+      display: none;
+    }
+    .hourly-widget[data-hourly-size="micro"] .hourly-scroll {
+      overflow: hidden;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      gap: 4px;
+      width: 100%;
+      height: 100%;
     }
     .hourly-widget[data-hourly-size="micro"] .hourly-item {
-      min-width: 0 !important;
-      flex: 0 1 auto !important;
-      grid-template-rows: 24px 22px;
-      row-gap: 4px !important;
-      padding: 4px !important;
-      border: none !important;
+      min-width: 0;
+      flex: 0 1 auto;
+      width: 100%;
+      padding: 4px 2px;
+      row-gap: 3px;
+      border: none;
       background: transparent !important;
       box-shadow: none !important;
+      color: var(--text-primary) !important;
     }
-    .hourly-widget[data-hourly-size="micro"] .hourly-icon-box { width: 24px; height: 24px; }
-    .hourly-widget[data-hourly-size="micro"] .hourly-icon-box svg { width: 22px !important; height: 22px !important; color: var(--accent-primary) !important; }
-    .hourly-widget[data-hourly-size="micro"] .hourly-temp { font-size: 19px !important; }
+    .hourly-widget[data-hourly-size="micro"] .hourly-time {
+      display: block;
+      font-size: 10px;
+      line-height: 12px;
+      color: var(--text-secondary) !important;
+      opacity: 0.75;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-very-short="1"] .hourly-time {
+      display: none;
+    }
+    .hourly-widget[data-hourly-size="micro"] .hourly-icon-box {
+      width: 26px;
+      height: 26px;
+    }
+    .hourly-widget[data-hourly-size="micro"] .hourly-icon-box svg.climio-wi {
+      width: 24px;
+      height: 24px;
+    }
+    .hourly-widget[data-hourly-size="micro"] .hourly-temp {
+      font-size: 18px;
+      line-height: 20px;
+      color: var(--text-primary) !important;
+    }
+
+    /* Micro + Tall (1x2+): vertical compact stack of upcoming hours with visible time, icon & temp */
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] {
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-scroll {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      gap: 4px;
+      padding: 2px 0;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-item {
+      flex: 0 0 auto;
+      grid-template-columns: 1fr 20px auto;
+      column-gap: 4px;
+      row-gap: 0;
+      justify-items: start;
+      padding: 5px 4px;
+      border-radius: 10px;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-time {
+      font-size: 9.5px;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-icon-box {
+      width: 20px;
+      height: 20px;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-icon-box svg.climio-wi {
+      width: 18px;
+      height: 18px;
+    }
+    .hourly-widget[data-hourly-size="micro"][data-hourly-tall="1"] .hourly-temp {
+      font-size: 12.5px;
+      justify-self: end;
+    }
+
+    /* Instant CSS Container Query baseline (before first JS frame) */
+    @container hourly (max-width: 420px) {
+      .hourly-subtitle { display: none; }
+    }
+    @container hourly (max-height: 112px) {
+      .hourly-precip { display: none; }
+    }
 
     /* ==================== NORMALIZED 7-DAY WEEKLY FORECAST ALIGNMENT ==================== */
     .w-daily-row {
@@ -6006,6 +6188,7 @@
                       <span class="hourly-icon-box" aria-hidden="true">${renderWeatherIcon(h.icon, 'hourly')}</span>
                       <span class="hourly-temp font-mono-num">${fmtTemp(h.tempC)}</span>
                       ${showRain ? `<span class="hourly-precip font-mono-num">${Math.round(h.rainProb ?? 0)}%</span>` : ''}
+                      <span class="hourly-cond">${escapeHtml(h.text || '')}</span>
                     </button>
                   `).join('')}
                 </div>
@@ -7401,37 +7584,62 @@
         });
       });
 
-      // ResizeObserver-powered 4-tier responsive adaptation for Hourly Forecast widgets
+      // Container-aware Hourly Forecast layout engine (measures inner container box + preserves scrollLeft)
+      if (!window._climioHourlyScrollMap) window._climioHourlyScrollMap = new Map();
       if (window._climioHourlyRO) {
         window._climioHourlyRO.disconnect();
       }
-      const applyHourlyResponsiveLayout = (hw, cardW, cardH, cardCols = 4, cardRows = 1) => {
-        const w = cardW || hw.offsetWidth;
-        const h = cardH || hw.offsetHeight;
-        if (!w || !h) return;
+      const applyHourlyResponsiveLayout = (hw, cardW, cardH) => {
+        if (!hw || !hw.isConnected) return;
+        const w = Math.round(hw.clientWidth || cardW || hw.offsetWidth);
+        const h = Math.round(hw.clientHeight || cardH || hw.offsetHeight);
+        if (w < 10 || h < 10) return;
 
-        // Pure container-pixel responsive tiers (works identically across 4-col mobile, 8-col tablet & 12-col desktop)
+        // Container-dimension tiers (independent of viewport width)
         let tier = 'large';
-        if (w < 150 || h < 96) tier = 'micro';
-        else if (w < 268) tier = 'small';
-        else if (w < 395) tier = 'medium';
+        if (w < 136 || h < 86) tier = 'micro';
+        else if (w < 252) tier = 'small';
+        else if (w < 410) tier = 'medium';
 
-        const compactH = h < 178 ? '1' : '0';
-        const isTall = h >= 245 ? '1' : '0';
-        const maxCount = tier === 'micro' ? (isTall === '1' ? 3 : 1) : tier === 'small' ? 3 : 12;
+        const compactH = h < 136 ? '1' : '0';
+        const veryShort = h < 104 ? '1' : '0';
+        const isTall = h >= 210 ? '1' : '0';
+
+        // Deliberate item budgets: 1x1 shows selected hour, 1x2 shows 5-6 vertical hours, 2x1/medium/large scroll all 12 smoothly
+        let maxCount = 12;
+        if (tier === 'micro') {
+          maxCount = isTall === '1' ? Math.max(3, Math.min(8, Math.floor((h - 8) / 36))) : 1;
+        } else if (tier === 'small' && isTall === '1') {
+          maxCount = Math.max(4, Math.min(12, Math.floor((h - 32) / 36)));
+        }
+
         const selIdx = Math.max(0, parseInt(hw.dataset.selectedHour || '0', 10) || 0);
 
-        if (hw._lastTier === tier && hw._lastCompactH === compactH && hw._lastTall === isTall && hw._lastMaxCount === maxCount && hw._lastSelIdx === selIdx) {
+        // Strict change-guard: skip all DOM mutations if dimensions/state did not change
+        if (
+          hw._lastW === w &&
+          hw._lastH === h &&
+          hw._lastTier === tier &&
+          hw._lastCompactH === compactH &&
+          hw._lastVeryShort === veryShort &&
+          hw._lastTall === isTall &&
+          hw._lastMaxCount === maxCount &&
+          hw._lastSelIdx === selIdx
+        ) {
           return;
         }
+        hw._lastW = w;
+        hw._lastH = h;
         hw._lastTier = tier;
         hw._lastCompactH = compactH;
+        hw._lastVeryShort = veryShort;
         hw._lastTall = isTall;
         hw._lastMaxCount = maxCount;
         hw._lastSelIdx = selIdx;
 
         hw.dataset.hourlySize = tier;
         hw.dataset.hourlyCompactH = compactH;
+        hw.dataset.hourlyVeryShort = veryShort;
         hw.dataset.hourlyTall = isTall;
 
         const items = Array.from(hw.querySelectorAll('.hourly-item'));
@@ -7441,7 +7649,7 @@
           items.forEach((el, idx) => {
             el.dataset.hiddenHour = idx === safeSel ? '0' : '1';
           });
-        } else if (tier === 'micro' || tier === 'small') {
+        } else if (maxCount < items.length) {
           const startIdx = Math.max(0, Math.min(safeSel, items.length - maxCount));
           items.forEach((el, idx) => {
             el.dataset.hiddenHour = (idx >= startIdx && idx < startIdx + maxCount) ? '0' : '1';
@@ -7451,7 +7659,14 @@
         }
 
         const scroller = hw.querySelector('[data-hourly-scroller]');
-        if (scroller && scroller._syncHourlyThumb) scroller._syncHourlyThumb();
+        if (scroller) {
+          const wid = hw.dataset.hourlyWidget;
+          const savedPos = wid ? window._climioHourlyScrollMap.get(wid) : null;
+          if (typeof savedPos === 'number' && savedPos > 0 && scroller.scrollLeft === 0) {
+            scroller.scrollLeft = savedPos;
+          }
+          if (scroller._syncHourlyThumb) scroller._syncHourlyThumb();
+        }
       };
 
       // Unified Border-Box ResizeObserver for ALL 18 widget types across every screen & grid size
@@ -7609,7 +7824,17 @@
           }
         };
 
-        scroller.addEventListener('scroll', showTemporarily, { passive: true });
+        const hwHost = scroller.closest('[data-hourly-widget]');
+        const hwId = hwHost?.dataset.hourlyWidget;
+        if (hwId && window._climioHourlyScrollMap?.has(hwId)) {
+          scroller.scrollLeft = window._climioHourlyScrollMap.get(hwId) || 0;
+        }
+        scroller.addEventListener('scroll', () => {
+          if (hwId && window._climioHourlyScrollMap) {
+            window._climioHourlyScrollMap.set(hwId, scroller.scrollLeft);
+          }
+          showTemporarily();
+        }, { passive: true });
         scroller.addEventListener('wheel', e => {
           if (Math.abs(e.deltaX) > 0 || (e.shiftKey && Math.abs(e.deltaY) > 0)) {
             showTemporarily();
@@ -8969,12 +9194,19 @@
         }
       });
 
-      // Responsive re-layout on window resize
+      // Responsive re-layout on window resize: only rebuild grid when column breakpoint changes
       let resizeTick = null;
+      let lastBreakpointCols = getGridCols();
       window.addEventListener('resize', () => {
         clearTimeout(resizeTick);
-        resizeTick = setTimeout(renderDashboard, 150);
-      });
+        resizeTick = setTimeout(() => {
+          const nextCols = getGridCols();
+          if (nextCols !== lastBreakpointCols) {
+            lastBreakpointCols = nextCols;
+            renderDashboard();
+          }
+        }, 150);
+      }, { passive: true });
     }
 
     /* ==================== BROWSER-STYLE PULL-TO-REFRESH ==================== */
