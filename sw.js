@@ -1,10 +1,13 @@
-const CACHE_NAME = 'climio-pwa-v16';
+const CACHE_NAME = 'climio-pwa-v17';
 const APP_SHELL = [
   '/',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/apple-touch-icon.png'
+  '/icon-512-maskable.png',
+  '/apple-touch-icon.png',
+  '/favicon-32.png',
+  '/favicon.ico'
 ];
 
 self.addEventListener('install', event => {

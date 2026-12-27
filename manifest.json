@@ -1,7 +1,7 @@
 {
-  "name": "CLIMIO \u2014 Personalised Weather Experience",
-  "short_name": "CLIMIO",
-  "description": "Modular personalised weather forecasting dashboard with live weather intelligence and interactive SVG scenes.",
+  "name": "Climio",
+  "short_name": "Climio",
+  "description": "Modular personalised weather forecasting dashboard with live weather intelligence and interactive scenes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -12,13 +12,19 @@
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
