@@ -667,12 +667,12 @@
     .anim-sunset { animation: sunsetGlow calc(7s / var(--anim-scale)) ease-in-out infinite; }
 
     @keyframes fogDrift {
-      0%, 100% { transform: translateX(0px); opacity: 0.55; }
-      50% { transform: translateX(28px); opacity: 0.78; }
+      0%, 100% { transform: translateX(0px); opacity: 0.24; }
+      50% { transform: translateX(24px); opacity: 0.38; }
     }
     @keyframes fogDriftRev {
-      0%, 100% { transform: translateX(0px); opacity: 0.45; }
-      50% { transform: translateX(-24px); opacity: 0.7; }
+      0%, 100% { transform: translateX(0px); opacity: 0.18; }
+      50% { transform: translateX(-20px); opacity: 0.32; }
     }
     @keyframes beamShimmer {
       0%, 100% { opacity: 0.22; transform: translateX(0px); }
@@ -2823,16 +2823,69 @@
         linear-gradient(180deg, var(--env-top, var(--bg-canvas)) 0%, var(--env-mid, var(--bg-canvas)) 48%, var(--env-bot, var(--bg-canvas)) 100%) !important;
       transition: background-image 0.55s ease, opacity 0.55s ease !important;
     }
-    /* Seamless atmospheric transition from hero landscape into global dashboard gradient (no hard boundary) */
+    /* ==================== SEAMLESS ALPHA-MASKED HERO TRANSITION & REDUCED HAZE ==================== */
+    /* True multi-stop alpha mask dissolves the lower landscape directly into the global page background */
+    .climio-hero-stage {
+      min-height: 360px !important;
+      padding-bottom: 34px !important;
+      margin-bottom: -24px !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      overflow: visible !important;
+    }
+    .climio-hero-scene-bg {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 56%,
+        rgba(0, 0, 0, 0.92) 66%,
+        rgba(0, 0, 0, 0.74) 76%,
+        rgba(0, 0, 0, 0.46) 85%,
+        rgba(0, 0, 0, 0.18) 93%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 56%,
+        rgba(0, 0, 0, 0.92) 66%,
+        rgba(0, 0, 0, 0.74) 76%,
+        rgba(0, 0, 0, 0.46) 85%,
+        rgba(0, 0, 0, 0.18) 93%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+    /* Restrained localized contrast behind left typography only — zero bottom haze bar, zero white/grey wash */
     .climio-hero-stage[data-hero-tone="light"] .climio-hero-scrim {
       background:
-        radial-gradient(ellipse 64% 78% at 16% 68%, rgba(250, 252, 244, 0.72) 0%, rgba(250, 252, 244, 0.26) 54%, transparent 82%),
-        linear-gradient(180deg, rgba(250, 252, 244, 0.22) 0%, transparent 20%, transparent 72%, var(--env-seam, var(--bg-canvas)) 100%) !important;
+        radial-gradient(ellipse 52% 62% at 14% 58%, rgba(250, 252, 246, 0.30) 0%, rgba(250, 252, 246, 0.08) 54%, transparent 80%) !important;
     }
     .climio-hero-stage[data-hero-tone="dark"] .climio-hero-scrim {
       background:
-        radial-gradient(ellipse 66% 80% at 16% 68%, rgba(10, 14, 28, 0.62) 0%, rgba(10, 14, 28, 0.22) 54%, transparent 82%),
-        linear-gradient(180deg, rgba(10, 14, 28, 0.28) 0%, transparent 22%, transparent 72%, var(--env-seam, var(--bg-canvas)) 100%) !important;
+        radial-gradient(ellipse 54% 64% at 14% 58%, rgba(10, 14, 28, 0.34) 0%, rgba(10, 14, 28, 0.10) 54%, transparent 80%) !important;
+    }
+    /* Keep Today / Week / Month selector crisp and elevated above the dissolving lower hero edge */
+    #viewHome > .px-5.mb-4 {
+      position: relative;
+      z-index: 5;
+    }
+    @media (min-width: 640px) {
+      .climio-hero-stage {
+        margin: 0 0 -24px 0 !important;
+        border-radius: 0 !important;
+        min-height: 376px !important;
+      }
+      .climio-hero-scene-bg {
+        border-radius: 0 0 28px 28px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .climio-hero-stage {
+        margin: 0 0 -24px 0 !important;
+        border-radius: 0 !important;
+        min-height: 392px !important;
+      }
     }
 
     /* ==================== SUBTLE APPLE-INSPIRED LIQUID GLASS WIDGET THEME ==================== */
@@ -5337,7 +5390,7 @@
 
       // 4. Intentional Fog Bank Layer (ONLY when actual weather is Fog/Haze — never on clear/sunny scenes!)
       const intentionalFogMid = isFog
-        ? `<g class="anim-fog-1" opacity="0.72">
+        ? `<g class="anim-fog-1" opacity="0.34">
              <path d="M -20 146 Q 90 132 195 144 Q 305 130 420 142 L 420 172 L -20 172 Z" fill="${p.cloudMain}" />
            </g>`
         : '';
@@ -5477,7 +5530,7 @@
           </g>`;
       } else if (isFog) {
         frontAtmosphere = `
-          <g class="anim-fog-2" opacity="0.52">
+          <g class="anim-fog-2" opacity="0.24">
             <path d="M -20 184 Q 110 172 220 184 Q 320 174 420 182 L 420 202 L -20 202 Z" fill="${p.cloudMain}" />
           </g>`;
       } else if (isWindy) {
