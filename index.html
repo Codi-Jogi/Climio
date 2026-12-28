@@ -3751,6 +3751,99 @@
       }
     }
 
+
+    /* ==================== CENTRALIZED THEME-AWARE ICON CONTRAST SYSTEM ==================== */
+    :root,
+    html[data-color-scheme="light"] {
+      --icon-primary: #181430;
+      --icon-secondary: #3E3763;
+      --icon-muted: #5C5482;
+      --icon-disabled: #9A92B8;
+      --icon-accent: #5D34CC;
+      --wi-cloud-front: #64748B;
+      --wi-cloud-back: #94A3B8;
+      --wi-cloud-dark: #475569;
+      --wi-moon: #5D34CC;
+      --wi-moon-shade: #4338CA;
+      --wi-star: #6D44D8;
+      --wi-snow: #2563EB;
+      --wi-fog-1: #64748B;
+      --wi-fog-2: #475569;
+    }
+
+    html[data-color-scheme="dark"] {
+      --icon-primary: #F4F4FA;
+      --icon-secondary: #C6C0E0;
+      --icon-muted: #938BB8;
+      --icon-disabled: #5C557E;
+      --icon-accent: #C5A1FF;
+      --wi-cloud-front: #F1F5F9;
+      --wi-cloud-back: #94A3B8;
+      --wi-cloud-dark: #64748B;
+      --wi-moon: #FDE68A;
+      --wi-moon-shade: #F59E0B;
+      --wi-star: #C7D2FE;
+      --wi-snow: #7DD3FC;
+      --wi-fog-1: #CBD5E1;
+      --wi-fog-2: #94A3B8;
+    }
+
+    /* Invert weather icon tokens inside dark-pill selected hourly item (light theme) and light-pill (dark theme) */
+    html[data-color-scheme="light"] .hourly-item.is-selected {
+      --wi-cloud-front: #F8FAFC;
+      --wi-cloud-back: #CBD5E1;
+      --wi-cloud-dark: #94A3B8;
+      --wi-moon: #FDE68A;
+      --wi-moon-shade: #F59E0B;
+      --wi-star: #E0E7FF;
+      --wi-snow: #7DD3FC;
+      --wi-fog-1: #E2E8F0;
+      --wi-fog-2: #CBD5E1;
+    }
+    html[data-color-scheme="dark"] .hourly-item.is-selected {
+      --wi-cloud-front: #475569;
+      --wi-cloud-back: #64748B;
+      --wi-cloud-dark: #334155;
+      --wi-moon: #5D34CC;
+      --wi-moon-shade: #4338CA;
+      --wi-star: #6D44D8;
+      --wi-snow: #2563EB;
+      --wi-fog-1: #475569;
+      --wi-fog-2: #334155;
+    }
+
+    /* Consistent icon stroke weight & crisp contrast across UI surfaces */
+    svg.lucide {
+      stroke-width: 1.9;
+    }
+    .climio-metric-icon {
+      color: var(--icon-primary) !important;
+      opacity: 0.92 !important;
+    }
+    .climio-tab-btn {
+      color: var(--icon-secondary) !important;
+    }
+    .climio-tab-btn:hover {
+      color: var(--icon-primary) !important;
+    }
+    .climio-tab-btn.is-active {
+      color: var(--icon-accent) !important;
+    }
+    .climio-theme-card svg.lucide,
+    .climio-popover-trigger svg.lucide,
+    #viewSettings svg.lucide,
+    #viewCustomize svg.lucide {
+      color: var(--icon-primary);
+    }
+    .climio-popover-trigger .ar-chk,
+    .climio-popover-opt.is-active svg.lucide {
+      color: var(--icon-accent);
+    }
+    button:disabled svg.lucide,
+    [aria-disabled="true"] svg.lucide {
+      color: var(--icon-disabled) !important;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-violet-500/30">
@@ -4081,7 +4174,7 @@
     <div class="modal-card climio-modal-surface w-full max-w-lg rounded-3xl overflow-hidden">
       <div class="p-4 border-b flex items-center gap-2.5" style="border-color: var(--border-subtle);">
         <div class="climio-input flex-1 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl">
-          <i data-lucide="search" class="w-4 h-4 shrink-0" style="color: var(--accent-highlight);"></i>
+          <i data-lucide="search" class="w-4 h-4 shrink-0" style="color: var(--icon-accent);"></i>
           <input id="citySearchInput" type="text" placeholder="Search for a city worldwide (e.g., Tokyo, Paris, Mumbai)..." class="w-full bg-transparent outline-none text-sm font-medium placeholder:opacity-55" autocomplete="off" />
         </div>
         <button id="closeSearchBtn" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition hover:opacity-85" style="background: var(--bg-surface-alt); border: 1px solid var(--border-subtle);">
@@ -4535,8 +4628,8 @@
         case 'clear-day':
           body = `
             <g class="wi-anim-sun">
-              <circle cx="16" cy="16" r="11" fill="#FDE047" opacity="0.24" />
-              <g stroke="#F59E0B" stroke-width="${isCompact ? '2.1' : '1.9'}" stroke-linecap="round">
+              <circle cx="16" cy="16" r="10.5" fill="#F59E0B" opacity="0.16" />
+              <g stroke="#D97706" stroke-width="${isCompact ? '2.1' : '1.9'}" stroke-linecap="round">
                 <line x1="16" y1="3.2" x2="16" y2="5.6" />
                 <line x1="16" y1="26.4" x2="16" y2="28.8" />
                 <line x1="3.2" y1="16" x2="5.6" y2="16" />
@@ -4546,19 +4639,19 @@
                 <line x1="25" y1="7" x2="23.2" y2="8.8" />
                 <line x1="8.8" y1="23.2" x2="7" y2="25" />
               </g>
-              <circle cx="16" cy="16" r="6.8" fill="#FBBF24" />
-              <circle cx="14.5" cy="14.4" r="4.6" fill="#FDE68A" opacity="0.82" />
+              <circle cx="16" cy="16" r="6.8" fill="#F59E0B" />
+              <circle cx="14.5" cy="14.4" r="4.4" fill="#FDE047" opacity="0.85" />
             </g>`;
           break;
 
         case 'clear-night':
           body = `
             <g>
-              <circle cx="16" cy="16" r="10.5" fill="#818CF8" opacity="0.16" />
-              <path d="M 21.5 19.6 A 7.6 7.6 0 1 1 13.4 7.5 A 6.4 6.4 0 0 0 21.5 19.6 Z" fill="#FDE68A" />
-              <path d="M 19.2 19.8 A 6.8 6.8 0 0 1 11.4 10.6 A 6.6 6.6 0 0 0 19.2 19.8 Z" fill="#F59E0B" opacity="0.32" />
-              <circle cx="23.6" cy="9.4" r="1.35" fill="#FDE68A" />
-              <circle cx="25.8" cy="14.2" r="0.95" fill="#C7D2FE" />
+              <circle cx="16" cy="16" r="10.5" fill="var(--wi-moon)" opacity="0.14" />
+              <path d="M 21.5 19.6 A 7.6 7.6 0 1 1 13.4 7.5 A 6.4 6.4 0 0 0 21.5 19.6 Z" fill="var(--wi-moon)" />
+              <path d="M 19.2 19.8 A 6.8 6.8 0 0 1 11.4 10.6 A 6.6 6.6 0 0 0 19.2 19.8 Z" fill="var(--wi-moon-shade)" opacity="0.28" />
+              <circle cx="23.6" cy="9.4" r="1.4" fill="var(--wi-star)" />
+              <circle cx="25.8" cy="14.2" r="1.0" fill="var(--wi-star)" opacity="0.85" />
             </g>`;
           break;
 
@@ -4566,13 +4659,13 @@
           body = `
             <g>
               <g class="wi-anim-sun">
-                <circle cx="20.6" cy="11.4" r="7.2" fill="#FDE047" opacity="0.24" />
-                <circle cx="20.6" cy="11.4" r="5.1" fill="#FBBF24" />
-                <circle cx="19.6" cy="10.3" r="3.2" fill="#FEF08A" opacity="0.85" />
+                <circle cx="20.6" cy="11.4" r="7.0" fill="#F59E0B" opacity="0.18" />
+                <circle cx="20.6" cy="11.4" r="5.1" fill="#F59E0B" />
+                <circle cx="19.6" cy="10.3" r="3.1" fill="#FDE047" opacity="0.85" />
               </g>
               <g class="wi-anim-cloud">
-                <path d="M 9.6 24.4 H 22.8 A 4.8 4.8 0 0 0 23.2 14.9 A 6.4 6.4 0 0 0 10.8 13.8 A 5.2 5.2 0 0 0 9.6 24.4 Z" fill="#CBD5E1" />
-                <path d="M 9.6 23.2 H 22.4 A 4.5 4.5 0 0 0 22.8 14.4 A 6.1 6.1 0 0 0 11 13.4 A 4.9 4.9 0 0 0 9.6 23.2 Z" fill="#F8FAFC" />
+                <path d="M 9.6 24.4 H 22.8 A 4.8 4.8 0 0 0 23.2 14.9 A 6.4 6.4 0 0 0 10.8 13.8 A 5.2 5.2 0 0 0 9.6 24.4 Z" fill="var(--wi-cloud-back)" />
+                <path d="M 9.6 23.2 H 22.4 A 4.5 4.5 0 0 0 22.8 14.4 A 6.1 6.1 0 0 0 11 13.4 A 4.9 4.9 0 0 0 9.6 23.2 Z" fill="var(--wi-cloud-front)" />
               </g>
             </g>`;
           break;
@@ -4580,11 +4673,11 @@
         case 'partly-cloudy-night':
           body = `
             <g>
-              <path d="M 24.8 14.6 A 5.6 5.6 0 1 1 18.8 5.8 A 4.8 4.8 0 0 0 24.8 14.6 Z" fill="#FDE68A" />
-              <circle cx="25.8" cy="7.6" r="1" fill="#C7D2FE" />
+              <path d="M 24.8 14.6 A 5.6 5.6 0 1 1 18.8 5.8 A 4.8 4.8 0 0 0 24.8 14.6 Z" fill="var(--wi-moon)" />
+              <circle cx="25.8" cy="7.6" r="1.1" fill="var(--wi-star)" />
               <g class="wi-anim-cloud">
-                <path d="M 9.4 24.6 H 22.8 A 4.7 4.7 0 0 0 23.2 15.3 A 6.2 6.2 0 0 0 11 14.2 A 5.1 5.1 0 0 0 9.4 24.6 Z" fill="#94A3B8" />
-                <path d="M 9.4 23.4 H 22.4 A 4.4 4.4 0 0 0 22.8 14.8 A 5.9 5.9 0 0 0 11.2 13.8 A 4.8 4.8 0 0 0 9.4 23.4 Z" fill="#E2E8F0" />
+                <path d="M 9.4 24.6 H 22.8 A 4.7 4.7 0 0 0 23.2 15.3 A 6.2 6.2 0 0 0 11 14.2 A 5.1 5.1 0 0 0 9.4 24.6 Z" fill="var(--wi-cloud-dark)" />
+                <path d="M 9.4 23.4 H 22.4 A 4.4 4.4 0 0 0 22.8 14.8 A 5.9 5.9 0 0 0 11.2 13.8 A 4.8 4.8 0 0 0 9.4 23.4 Z" fill="var(--wi-cloud-front)" />
               </g>
             </g>`;
           break;
@@ -4592,10 +4685,10 @@
         case 'overcast':
           body = `
             <g>
-              <path d="M 11.8 19.6 H 24.4 A 4.2 4.2 0 0 0 24.7 11.3 A 5.4 5.4 0 0 0 14.2 10.5 A 4.4 4.4 0 0 0 11.8 19.6 Z" fill="#94A3B8" opacity="0.88" />
+              <path d="M 11.8 19.6 H 24.4 A 4.2 4.2 0 0 0 24.7 11.3 A 5.4 5.4 0 0 0 14.2 10.5 A 4.4 4.4 0 0 0 11.8 19.6 Z" fill="var(--wi-cloud-dark)" opacity="0.88" />
               <g class="wi-anim-cloud">
-                <path d="M 8.2 24.2 H 21.8 A 4.8 4.8 0 0 0 22.2 14.8 A 6.2 6.2 0 0 0 10 13.8 A 5.1 5.1 0 0 0 8.2 24.2 Z" fill="#CBD5E1" />
-                <path d="M 8.2 22.8 H 21.4 A 4.4 4.4 0 0 0 21.8 14.3 A 5.9 5.9 0 0 0 10.2 13.4 A 4.8 4.8 0 0 0 8.2 22.8 Z" fill="#F1F5F9" />
+                <path d="M 8.2 24.2 H 21.8 A 4.8 4.8 0 0 0 22.2 14.8 A 6.2 6.2 0 0 0 10 13.8 A 5.1 5.1 0 0 0 8.2 24.2 Z" fill="var(--wi-cloud-back)" />
+                <path d="M 8.2 22.8 H 21.4 A 4.4 4.4 0 0 0 21.8 14.3 A 5.9 5.9 0 0 0 10.2 13.4 A 4.8 4.8 0 0 0 8.2 22.8 Z" fill="var(--wi-cloud-front)" />
               </g>
             </g>`;
           break;
@@ -4604,13 +4697,13 @@
           body = `
             <g>
               <g class="wi-anim-cloud">
-                <path d="M 8.6 19.8 H 22.6 A 4.6 4.6 0 0 0 23 10.7 A 6 6 0 0 0 11.2 9.8 A 4.9 4.9 0 0 0 8.6 19.8 Z" fill="#94A3B8" />
-                <path d="M 8.6 18.6 H 22.2 A 4.3 4.3 0 0 0 22.6 10.2 A 5.7 5.7 0 0 0 11.4 9.4 A 4.6 4.6 0 0 0 8.6 18.6 Z" fill="#E2E8F0" />
+                <path d="M 8.6 19.8 H 22.6 A 4.6 4.6 0 0 0 23 10.7 A 6 6 0 0 0 11.2 9.8 A 4.9 4.9 0 0 0 8.6 19.8 Z" fill="var(--wi-cloud-dark)" />
+                <path d="M 8.6 18.6 H 22.2 A 4.3 4.3 0 0 0 22.6 10.2 A 5.7 5.7 0 0 0 11.4 9.4 A 4.6 4.6 0 0 0 8.6 18.6 Z" fill="var(--wi-cloud-front)" />
               </g>
-              <g fill="#38BDF8">
-                <circle cx="11.4" cy="23.4" r="1.25" class="wi-anim-drop" />
-                <circle cx="16.2" cy="25.2" r="1.25" class="wi-anim-drop" style="animation-delay:0.45s" />
-                <circle cx="21.0" cy="23.4" r="1.25" class="wi-anim-drop" style="animation-delay:0.85s" />
+              <g fill="#0EA5E9">
+                <circle cx="11.4" cy="23.4" r="1.35" class="wi-anim-drop" />
+                <circle cx="16.2" cy="25.2" r="1.35" class="wi-anim-drop" style="animation-delay:0.45s" />
+                <circle cx="21.0" cy="23.4" r="1.35" class="wi-anim-drop" style="animation-delay:0.85s" />
               </g>
             </g>`;
           break;
@@ -4619,10 +4712,10 @@
           body = `
             <g>
               <g class="wi-anim-cloud">
-                <path d="M 8.4 19.6 H 22.8 A 4.6 4.6 0 0 0 23.2 10.5 A 6.1 6.1 0 0 0 11.1 9.6 A 4.9 4.9 0 0 0 8.4 19.6 Z" fill="#64748B" />
-                <path d="M 8.4 18.4 H 22.4 A 4.3 4.3 0 0 0 22.8 10 A 5.8 5.8 0 0 0 11.3 9.2 A 4.6 4.6 0 0 0 8.4 18.4 Z" fill="#CBD5E1" />
+                <path d="M 8.4 19.6 H 22.8 A 4.6 4.6 0 0 0 23.2 10.5 A 6.1 6.1 0 0 0 11.1 9.6 A 4.9 4.9 0 0 0 8.4 19.6 Z" fill="var(--wi-cloud-dark)" />
+                <path d="M 8.4 18.4 H 22.4 A 4.3 4.3 0 0 0 22.8 10 A 5.8 5.8 0 0 0 11.3 9.2 A 4.6 4.6 0 0 0 8.4 18.4 Z" fill="var(--wi-cloud-front)" />
               </g>
-              <g stroke="#0EA5E9" stroke-width="2" stroke-linecap="round">
+              <g stroke="#0284C7" stroke-width="2" stroke-linecap="round">
                 <line x1="11.6" y1="22" x2="10.2" y2="26.2" class="wi-anim-drop" />
                 <line x1="16.4" y1="22.8" x2="15.0" y2="27.2" class="wi-anim-drop" style="animation-delay:0.35s" />
                 <line x1="21.2" y1="22" x2="19.8" y2="26.2" class="wi-anim-drop" style="animation-delay:0.7s" />
@@ -4634,10 +4727,10 @@
           body = `
             <g>
               <g class="wi-anim-cloud">
-                <path d="M 8 19.2 H 23.2 A 4.6 4.6 0 0 0 23.6 10.1 A 6.1 6.1 0 0 0 11 9.2 A 5 5 0 0 0 8 19.2 Z" fill="#475569" />
-                <path d="M 8 18 H 22.8 A 4.3 4.3 0 0 0 23.2 9.6 A 5.8 5.8 0 0 0 11.2 8.8 A 4.7 4.7 0 0 0 8 18 Z" fill="#94A3B8" />
+                <path d="M 8 19.2 H 23.2 A 4.6 4.6 0 0 0 23.6 10.1 A 6.1 6.1 0 0 0 11 9.2 A 5 5 0 0 0 8 19.2 Z" fill="var(--wi-cloud-dark)" />
+                <path d="M 8 18 H 22.8 A 4.3 4.3 0 0 0 23.2 9.6 A 5.8 5.8 0 0 0 11.2 8.8 A 4.7 4.7 0 0 0 8 18 Z" fill="var(--wi-cloud-front)" />
               </g>
-              <g stroke="#0284C7" stroke-width="2.1" stroke-linecap="round">
+              <g stroke="#0369A1" stroke-width="2.1" stroke-linecap="round">
                 <line x1="10.2" y1="21.6" x2="8.4" y2="26.8" class="wi-anim-drop" />
                 <line x1="14.6" y1="22.4" x2="12.8" y2="27.8" class="wi-anim-drop" style="animation-delay:0.22s" />
                 <line x1="19.0" y1="21.6" x2="17.2" y2="26.8" class="wi-anim-drop" style="animation-delay:0.48s" />
@@ -4650,14 +4743,14 @@
           body = `
             <g>
               <g class="wi-anim-cloud">
-                <path d="M 8 18.8 H 23.2 A 4.6 4.6 0 0 0 23.6 9.8 A 6.1 6.1 0 0 0 11 8.8 A 5 5 0 0 0 8 18.8 Z" fill="#475569" />
-                <path d="M 8 17.6 H 22.8 A 4.3 4.3 0 0 0 23.2 9.3 A 5.8 5.8 0 0 0 11.2 8.4 A 4.7 4.7 0 0 0 8 17.6 Z" fill="#94A3B8" />
+                <path d="M 8 18.8 H 23.2 A 4.6 4.6 0 0 0 23.6 9.8 A 6.1 6.1 0 0 0 11 8.8 A 5 5 0 0 0 8 18.8 Z" fill="var(--wi-cloud-dark)" />
+                <path d="M 8 17.6 H 22.8 A 4.3 4.3 0 0 0 23.2 9.3 A 5.8 5.8 0 0 0 11.2 8.4 A 4.7 4.7 0 0 0 8 17.6 Z" fill="var(--wi-cloud-front)" />
               </g>
-              <g stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+              <g stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.9">
                 <line x1="10.4" y1="21.6" x2="9.2" y2="25.6" class="wi-anim-drop" />
                 <line x1="22.0" y1="21.6" x2="20.8" y2="25.6" class="wi-anim-drop" style="animation-delay:0.45s" />
               </g>
-              <polygon points="17.4,17.2 13.6,23.2 16.4,23.2 14.8,28.8 19.8,21.8 16.8,21.8" fill="#FACC15" stroke="#CA8A04" stroke-width="0.6" stroke-linejoin="round" class="wi-anim-bolt" />
+              <polygon points="17.4,17.2 13.6,23.2 16.4,23.2 14.8,28.8 19.8,21.8 16.8,21.8" fill="#F59E0B" stroke="#B45309" stroke-width="0.6" stroke-linejoin="round" class="wi-anim-bolt" />
             </g>`;
           break;
 
@@ -4665,13 +4758,13 @@
           body = `
             <g>
               <g class="wi-anim-cloud">
-                <path d="M 8.4 19.2 H 22.8 A 4.6 4.6 0 0 0 23.2 10.2 A 6 6 0 0 0 11.2 9.3 A 4.9 4.9 0 0 0 8.4 19.2 Z" fill="#93C5FD" />
-                <path d="M 8.4 18 H 22.4 A 4.3 4.3 0 0 0 22.8 9.7 A 5.7 5.7 0 0 0 11.4 8.9 A 4.6 4.6 0 0 0 8.4 18 Z" fill="#F8FAFC" />
+                <path d="M 8.4 19.2 H 22.8 A 4.6 4.6 0 0 0 23.2 10.2 A 6 6 0 0 0 11.2 9.3 A 4.9 4.9 0 0 0 8.4 19.2 Z" fill="var(--wi-cloud-back)" />
+                <path d="M 8.4 18 H 22.4 A 4.3 4.3 0 0 0 22.8 9.7 A 5.7 5.7 0 0 0 11.4 8.9 A 4.6 4.6 0 0 0 8.4 18 Z" fill="var(--wi-cloud-front)" />
               </g>
-              <g fill="#7DD3FC" stroke="#38BDF8" stroke-width="0.6">
-                <circle cx="11.2" cy="23.4" r="1.5" class="wi-anim-snow" />
-                <circle cx="16.2" cy="25.4" r="1.7" class="wi-anim-snow" style="animation-delay:0.8s" />
-                <circle cx="21.2" cy="23.4" r="1.5" class="wi-anim-snow" style="animation-delay:1.5s" />
+              <g fill="var(--wi-snow)">
+                <circle cx="11.2" cy="23.4" r="1.6" class="wi-anim-snow" />
+                <circle cx="16.2" cy="25.4" r="1.8" class="wi-anim-snow" style="animation-delay:0.8s" />
+                <circle cx="21.2" cy="23.4" r="1.6" class="wi-anim-snow" style="animation-delay:1.5s" />
               </g>
             </g>`;
           break;
@@ -4679,11 +4772,11 @@
         case 'fog':
           body = `
             <g>
-              <circle cx="16" cy="11.8" r="4.6" fill="#FDE68A" opacity="0.72" />
+              <circle cx="16" cy="11.8" r="4.6" fill="#F59E0B" opacity="0.82" />
               <g stroke-linecap="round" stroke-width="2.5">
-                <line x1="6.5" y1="16.2" x2="25.5" y2="16.2" stroke="#CBD5E1" class="wi-anim-cloud" />
-                <line x1="8.8" y1="20.6" x2="23.2" y2="20.6" stroke="#94A3B8" class="wi-anim-cloud" style="animation-delay:0.7s" />
-                <line x1="6.5" y1="25.0" x2="21.0" y2="25.0" stroke="#CBD5E1" />
+                <line x1="6.5" y1="16.2" x2="25.5" y2="16.2" stroke="var(--wi-fog-1)" class="wi-anim-cloud" />
+                <line x1="8.8" y1="20.6" x2="23.2" y2="20.6" stroke="var(--wi-fog-2)" class="wi-anim-cloud" style="animation-delay:0.7s" />
+                <line x1="6.5" y1="25.0" x2="21.0" y2="25.0" stroke="var(--wi-fog-1)" />
               </g>
             </g>`;
           break;
@@ -4691,9 +4784,9 @@
         case 'wind':
           body = `
             <g fill="none" stroke-linecap="round" stroke-width="2.2">
-              <path d="M 5.5 12.6 H 20.4 A 3.2 3.2 0 1 0 17.8 8.2" stroke="#38BDF8" class="wi-anim-cloud" />
-              <path d="M 4.5 17.8 H 24.4 A 2.8 2.8 0 1 1 22.0 22.2" stroke="#0EA5E9" class="wi-anim-cloud" style="animation-delay:0.5s" />
-              <path d="M 8.5 22.8 H 16.4" stroke="#7DD3FC" />
+              <path d="M 5.5 12.6 H 20.4 A 3.2 3.2 0 1 0 17.8 8.2" stroke="#0284C7" class="wi-anim-cloud" />
+              <path d="M 4.5 17.8 H 24.4 A 2.8 2.8 0 1 1 22.0 22.2" stroke="#0369A1" class="wi-anim-cloud" style="animation-delay:0.5s" />
+              <path d="M 8.5 22.8 H 16.4" stroke="#0EA5E9" />
             </g>`;
           break;
       }
@@ -5467,134 +5560,62 @@
             </g>` : ''}`;
       }
 
-      // 3. Layered Distant Mountains, Rolling Hills & Distant Conifer Silhouette Ridge
-      const farOpacity = isFog ? '0.52' : '1';
+      // 3. Cohesive Smoothly Contoured Landscape (Far Mountains, Rolling Midground Hills, Soft Silhouettes & Meadow)
+      const farOpacity = isFog ? '0.62' : '1';
       const distantHills = `
         <g opacity="${farOpacity}">
-          <!-- Far alpine ridge -->
-          <path d="M -10 136 C 48 110 102 122 158 106 C 228 86 296 74 362 84 C 386 88 402 82 416 86 L 416 184 L -10 184 Z" fill="${p.hillFar}" opacity="0.78" />
-          <!-- Mid-far rolling hills with subtle sunlit ridge -->
-          <path d="M -10 148 C 60 128 118 140 184 126 C 254 110 330 92 416 98 L 416 188 L -10 188 Z" fill="${p.hillFar}" />
-          <path d="M 192 126 C 266 108 338 96 416 98 L 416 116 C 338 116 264 126 192 138 Z" fill="${p.hillLit}" opacity="0.48" />
-          <!-- Midground valley slope -->
-          <path d="M -10 160 C 74 144 148 156 232 142 C 304 130 364 118 416 116 L 416 196 L -10 196 Z" fill="${p.hillMid}" />
-          <!-- Soft distant treeline silhouette on left ridge (continuous organic profile, no harsh triangles) -->
-          <path d="M 6 164 L 15 130 Q 19 124 23 130 L 29 148 L 38 122 Q 42 116 46 122 L 54 150 L 63 132 Q 67 126 71 132 L 78 152 L 86 128 Q 90 122 94 128 L 104 164 Z" fill="${p.pineFar}" opacity="0.9" />
+          <!-- Plane 2A: Smooth distant mountain range fading softly into horizon -->
+          <path d="M -16 144 C 44 106 106 116 168 98 C 234 78 308 72 418 96 L 418 264 L -16 264 Z" fill="url(#${uid}_mtn_far)" />
+          <!-- Plane 2B: Soft rolling valley hills with natural atmospheric depth -->
+          <path d="M -16 164 C 62 132 138 148 214 134 C 292 120 354 114 418 128 L 418 264 L -16 264 Z" fill="url(#${uid}_hill_mid)" />
+          <!-- Subtle sunlit ridge highlight along upper midground contour -->
+          <path d="M -16 164 C 62 132 138 148 214 134 C 292 120 354 114 418 128 L 418 140 C 352 128 290 134 214 146 C 138 160 62 146 -16 174 Z" fill="${p.hillLit}" opacity="${isDark ? '0.16' : '0.32'}" />
         </g>`;
 
       // 4. Intentional Fog Bank Layer (ONLY when actual weather is Fog/Haze)
       const intentionalFogMid = isFog
         ? `<g class="anim-fog-1" opacity="0.34">
-             <path d="M -20 146 Q 90 132 195 144 Q 305 130 420 142 L 420 172 L -20 172 Z" fill="${p.cloudMain}" />
+             <path d="M -20 154 C 85 138 185 156 295 140 C 350 132 390 140 420 146 L 420 182 L -20 182 Z" fill="${p.cloudMain}" />
            </g>`
         : '';
 
-      // 5. Layered Organic Conifer Pines (3-tier bough silhouettes with clean curves — zero triangular artifacts)
-      const renderGeoPine = (x, baseY, h, w, lean = 0) => {
+      // 5. Consistent Softly Contoured Tree Silhouettes (Framing far left & far right — clear separation from mascot)
+      const renderSoftTree = (x, baseY, h, w, lean = 0) => {
         const hw = w / 2;
-        const y0 = baseY - h;
-        const y1 = baseY - h * 0.62;
-        const y2 = baseY - h * 0.34;
-        const yB = baseY - 6;
-        const treePath = `
-          M ${x} ${y0}
-          C ${x - hw * 0.24} ${y0 + h * 0.16}, ${x - hw * 0.44} ${y1 - 4}, ${x - hw * 0.56} ${y1}
-          Q ${x - hw * 0.32} ${y1 + 3}, ${x - hw * 0.38} ${y1 + 2}
-          C ${x - hw * 0.54} ${y1 + h * 0.14}, ${x - hw * 0.76} ${y2 - 3}, ${x - hw * 0.84} ${y2}
-          Q ${x - hw * 0.54} ${y2 + 4}, ${x - hw * 0.60} ${y2 + 3}
-          C ${x - hw * 0.78} ${y2 + h * 0.16}, ${x - hw * 0.96} ${yB - 4}, ${x - hw} ${yB}
-          Q ${x} ${yB + 5}, ${x + hw} ${yB}
-          C ${x + hw * 0.96} ${yB - 4}, ${x + hw * 0.78} ${y2 + h * 0.16}, ${x + hw * 0.60} ${y2 + 3}
-          Q ${x + hw * 0.54} ${y2 + 4}, ${x + hw * 0.84} ${y2}
-          C ${x + hw * 0.76} ${y2 - 3}, ${x + hw * 0.54} ${y1 + h * 0.14}, ${x + hw * 0.38} ${y1 + 2}
-          Q ${x + hw * 0.32} ${y1 + 3}, ${x + hw * 0.56} ${y1}
-          C ${x + hw * 0.44} ${y1 - 4}, ${x + hw * 0.24} ${y0 + h * 0.16}, ${x} ${y0} Z`;
-        const shadePath = `
-          M ${x} ${y0}
-          L ${x} ${yB + 2}
-          Q ${x + hw * 0.52} ${yB + 3}, ${x + hw} ${yB}
-          C ${x + hw * 0.96} ${yB - 4}, ${x + hw * 0.78} ${y2 + h * 0.16}, ${x + hw * 0.60} ${y2 + 3}
-          Q ${x + hw * 0.54} ${y2 + 4}, ${x + hw * 0.84} ${y2}
-          C ${x + hw * 0.76} ${y2 - 3}, ${x + hw * 0.54} ${y1 + h * 0.14}, ${x + hw * 0.38} ${y1 + 2}
-          Q ${x + hw * 0.32} ${y1 + 3}, ${x + hw * 0.56} ${y1}
-          C ${x + hw * 0.44} ${y1 - 4}, ${x + hw * 0.24} ${y0 + h * 0.16}, ${x} ${y0} Z`;
-        const topHighlight = isSnow
-          ? `<path d="M ${x} ${y0} C ${x - hw * 0.22} ${y0 + h * 0.14}, ${x - hw * 0.38} ${y1 - 5}, ${x - hw * 0.48} ${y1 - 2} Q ${x} ${y1 + 4}, ${x + hw * 0.48} ${y1 - 2} C ${x + hw * 0.38} ${y1 - 5}, ${x + hw * 0.22} ${y0 + h * 0.14}, ${x} ${y0} Z" fill="#FFFFFF" opacity="0.92" />`
-          : `<path d="M ${x} ${y0} C ${x - hw * 0.20} ${y0 + h * 0.14}, ${x - hw * 0.34} ${y1 - 6}, ${x - hw * 0.42} ${y1 - 3} Q ${x - hw * 0.12} ${y1 + 1}, ${x} ${y1 - 2} Z" fill="${p.pineLit}" opacity="0.82" />`;
+        const topY = baseY - h;
         return `
           <g class="${swayCls}" transform="rotate(${lean} ${x} ${baseY})">
-            <rect x="${x - 1.5}" y="${yB - 4}" width="3" height="12" rx="1" fill="${p.trunk}" />
-            <path d="${treePath}" fill="${p.pineBody}" />
-            <path d="${shadePath}" fill="${p.pineDark}" opacity="0.46" />
-            ${topHighlight}
+            <path d="M ${x} ${topY} C ${x - hw * 0.45} ${topY + h * 0.28}, ${x - hw * 0.92} ${baseY - h * 0.24}, ${x - hw} ${baseY} Q ${x} ${baseY + 4}, ${x + hw} ${baseY} C ${x + hw * 0.92} ${baseY - h * 0.24}, ${x + hw * 0.45} ${topY + h * 0.28}, ${x} ${topY} Z" fill="${p.pineBody}" />
+            <path d="M ${x} ${topY} L ${x} ${baseY + 2} Q ${x + hw * 0.55} ${baseY + 3}, ${x + hw} ${baseY} C ${x + hw * 0.92} ${baseY - h * 0.24}, ${x + hw * 0.45} ${topY + h * 0.28}, ${x} ${topY} Z" fill="${p.pineDark}" opacity="0.32" />
+            ${isSnow ? `<path d="M ${x} ${topY} C ${x - hw * 0.34} ${topY + h * 0.22}, ${x - hw * 0.56} ${topY + h * 0.42}, ${x - hw * 0.62} ${topY + h * 0.46} Q ${x} ${topY + h * 0.54}, ${x + hw * 0.62} ${topY + h * 0.46} C ${x + hw * 0.56} ${topY + h * 0.42}, ${x + hw * 0.34} ${topY + h * 0.22}, ${x} ${topY} Z" fill="#FFFFFF" opacity="0.88" />` : ''}
           </g>`;
       };
-      const windLean = isWindy ? 5.5 : 0;
+      const windLean = isWindy ? 5.0 : 0;
       const midgroundPines = `
-        <g>
-          ${renderGeoPine(124, 178, 78, 28, windLean)}
-          ${renderGeoPine(154, 180, 66, 23, windLean * 0.8)}
-          ${renderGeoPine(196, 182, 88, 32, windLean * 0.9)}
-          ${renderGeoPine(346, 162, 68, 25, windLean * 0.7)}
-          ${renderGeoPine(374, 166, 80, 29, windLean * 0.8)}
+        <g opacity="${isFog ? '0.72' : '0.96'}">
+          ${renderSoftTree(34, 174, 52, 22, windLean * 0.8)}
+          ${renderSoftTree(62, 178, 66, 26, windLean)}
+          ${renderSoftTree(92, 180, 48, 20, windLean * 0.7)}
+          ${renderSoftTree(358, 170, 58, 24, windLean * 0.8)}
+          ${renderSoftTree(384, 174, 70, 28, windLean)}
         </g>`;
 
-      // 6. Flowing River, Natural Cascade & Grounded River Stones (zero boxy rects or floating ovals)
+      // 6. Smooth Atmospheric Valley & Foreground Terrain (Zero flat shelves, vertical lines, or disconnected polygons)
       const riverAndWaterfall = `
         <g>
-          <!-- Continuous winding river bed -->
-          <path d="M -10 176 Q 78 172 184 180 L 416 196 L 416 268 L -10 268 Z" fill="url(#${uid}_river)" />
-          <!-- Upper sunlit water shelf & gentle cascade on left -->
-          <path d="M -10 176 Q 48 174 102 182 C 110 192 108 204 102 212 Q 48 214 -10 212 Z" fill="${p.riverLight}" opacity="0.86" />
-          <g fill="none" stroke="${p.foam}" stroke-linecap="round" opacity="0.65">
-            <path d="M 16 184 Q 18 197 16 208" stroke-width="2.2" />
-            <path d="M 38 183 Q 40 198 37 210" stroke-width="2.6" />
-            <path d="M 66 184 Q 68 197 65 209" stroke-width="2.0" />
-            <path d="M 88 186 Q 90 198 87 209" stroke-width="1.8" />
-          </g>
-          <!-- Soft organic foam riffle at cascade base -->
-          <path d="M -6 212 Q 32 208 68 213 Q 92 215 108 211 Q 84 220 42 220 Q 12 220 -6 216 Z" fill="${p.foam}" opacity="0.46" />
-          <!-- Subtle flowing current lines -->
-          <g fill="none" stroke="${p.riverLight}" stroke-width="1.4" stroke-linecap="round" opacity="0.34">
-            <path d="M 18 232 Q 78 227 142 234" />
-            <path d="M 122 246 Q 186 240 254 248" />
-            <path d="M 48 254 Q 112 249 176 256" />
-          </g>
-          <!-- Grounded low-profile river boulders -->
-          <g>
-            <path d="M 28 185 C 31 177 43 176 48 185 Z" fill="${p.stoneMid}" />
-            <path d="M 28 185 C 31 178 37 177 41 185 Z" fill="${p.stoneLit}" opacity="0.8" />
-            <path d="M 132 225 C 137 217 154 216 162 225 Z" fill="${p.stoneMid}" />
-            <path d="M 132 225 C 137 218 145 217 149 225 Z" fill="${p.stoneLit}" opacity="0.8" />
-          </g>
+          <path d="M -16 184 C 74 166 156 186 248 174 C 318 164 374 166 418 174 L 418 268 L -16 268 Z" fill="url(#${uid}_fore_mid)" />
           ${isWet ? `
-            <g fill="none" stroke="${p.foam}" stroke-width="1.1" opacity="0.65">
-              <ellipse cx="98" cy="228" rx="13" ry="2.4" class="anim-ripple" />
-              <ellipse cx="182" cy="238" rx="15" ry="2.8" class="anim-ripple" style="animation-delay:0.75s" />
-              <ellipse cx="64" cy="244" rx="11" ry="2.2" class="anim-ripple" style="animation-delay:1.35s" />
+            <g fill="none" stroke="${p.foam}" stroke-width="1.1" opacity="0.32">
+              <ellipse cx="96" cy="222" rx="14" ry="2.2" class="anim-ripple" />
+              <ellipse cx="178" cy="234" rx="16" ry="2.5" class="anim-ripple" style="animation-delay:0.8s" />
             </g>` : ''}
         </g>`;
 
-      // 7. Continuous Organic Hillside Foliage, Rocky Bank & Graceful Foreground Reeds (zero floating ovals)
+      // 7. Cohesive Foreground Meadow Slope (Natural perch for CLIMIO cat mascot)
       const bushesAndBank = `
         <g>
-          <!-- Continuous layered shrub mass along the right bank -->
-          <path d="M 152 198 C 160 174 186 170 202 184 C 216 156 262 146 288 164 C 310 144 358 146 378 168 C 392 158 408 162 416 170 L 416 206 L 152 206 Z" fill="${p.bushDark}" />
-          <path d="M 160 198 C 168 178 192 174 206 186 C 222 162 260 156 284 172 C 304 158 338 160 356 176 L 356 202 L 160 202 Z" fill="${p.bushMid}" />
-          <path d="M 226 168 C 242 156 266 156 280 168 C 264 166 242 168 226 174 Z" fill="${p.bushLit}" opacity="0.72" />
-          <!-- Grounded rocky cliff ledge & mossy bank (natural perch for CLIMIO cat) -->
-          <path d="M 176 214 C 234 190 318 176 416 168 L 416 232 L 210 238 L 180 224 Z" fill="${p.rockFace}" />
-          <path d="M 176 214 C 234 190 318 176 416 168 L 416 192 C 322 198 242 208 182 220 Z" fill="${p.rockTop}" />
-          <path d="M 192 225 C 218 222 246 221 268 223 L 254 234 L 206 236 Z" fill="${p.rockShade}" />
-          ${isSnow ? `<path d="M 180 214 C 238 191 320 178 416 170 L 416 182 C 320 189 242 201 184 218 Z" fill="#FFFFFF" opacity="0.92" />` : ''}
-          <!-- Graceful curved foreground reeds -->
-          <g fill="${p.reed}" opacity="0.92">
-            <path d="M 8 264 Q 11 246 15 234 Q 16 248 18 264 Z" />
-            <path d="M 22 264 Q 27 248 31 238 Q 31 250 32 264 Z" />
-            <path d="M 334 264 Q 338 248 342 237 Q 343 249 344 264 Z" />
-            <path d="M 358 264 Q 363 244 368 232 Q 368 248 369 264 Z" />
-            <path d="M 382 264 Q 386 250 390 241 Q 390 252 391 264 Z" />
-          </g>
+          <path d="M -16 212 C 82 194 172 204 272 190 C 334 182 380 184 418 190 L 418 268 L -16 268 Z" fill="url(#${uid}_fore_near)" />
+          ${isSnow ? `<path d="M -16 212 C 82 194 172 204 272 190 C 334 182 380 184 418 190 L 418 206 C 378 200 332 198 272 206 C 172 220 82 210 -16 226 Z" fill="#FFFFFF" opacity="0.82" />` : ''}
         </g>`;
 
       // 8. Foreground Weather Particles (Crisp Rain, Dual-Depth Snow, Fog Bank, Flying Wind Leaves)
@@ -5815,9 +5836,22 @@
                 <stop offset="56%" stop-color="${p.skyMid}" />
                 <stop offset="100%" stop-color="${p.skyHor}" />
               </linearGradient>
-              <linearGradient id="${uid}_river" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="${p.riverMid}" />
-                <stop offset="100%" stop-color="${p.riverDeep}" />
+              <linearGradient id="${uid}_mtn_far" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.hillFar}" />
+                <stop offset="100%" stop-color="${p.skyHor}" stop-opacity="0.88" />
+              </linearGradient>
+              <linearGradient id="${uid}_hill_mid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.hillMid}" />
+                <stop offset="100%" stop-color="${p.bushMid}" />
+              </linearGradient>
+              <linearGradient id="${uid}_fore_mid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.bushMid}" />
+                <stop offset="100%" stop-color="${p.bushDark}" />
+              </linearGradient>
+              <linearGradient id="${uid}_fore_near" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.rockTop}" />
+                <stop offset="55%" stop-color="${p.bushDark}" />
+                <stop offset="100%" stop-color="${p.rockFace}" />
               </linearGradient>
               ${celestialDefs}
             </defs>
@@ -6319,7 +6353,7 @@
                   </div>
                   <div class="text-xs truncate opacity-70 w-hide-small w-hide-short" data-live-clock="${escapeHtml(weather.timezone)}">${clock.date} · ${clock.time}</div>
                 </div>
-                <span class="w-hide-small px-3 py-1 rounded-full text-[11px] font-semibold shrink-0" style="background: color-mix(in srgb, var(--accent-primary) 24%, transparent); border: 1px solid color-mix(in srgb, var(--accent-highlight) 30%, transparent); color: var(--accent-highlight);">
+                <span class="w-hide-small px-3 py-1 rounded-full text-[11px] font-semibold shrink-0" style="background: color-mix(in srgb, var(--accent-primary) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent); color: var(--icon-accent);">
                   ${escapeHtml(c.condition)}
                 </span>
               </div>
