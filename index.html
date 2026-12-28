@@ -6329,7 +6329,7 @@
                   <div class="w-cur-temp font-display font-bold leading-none tracking-tight">${fmtTemp(c.tempC)}</div>
                   ${opts.showRealFeel !== false ? `<div class="w-hide-small text-xs mt-2 truncate" style="color: var(--text-secondary);">H:<strong class="font-mono-num" style="color: var(--text-primary);">${fmtTemp(today?.highC)}</strong> &nbsp;L:<strong class="font-mono-num" style="color: var(--text-primary);">${fmtTemp(today?.lowC)}</strong> · Feels <strong class="font-mono-num" style="color: var(--text-primary);">${fmtTemp(c.realFeelC)}</strong></div>` : ''}
                 </div>
-                <div class="w-cur-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 30%, transparent), color-mix(in srgb, var(--accent-primary) 16%, transparent)); border: 1px solid color-mix(in srgb, var(--accent-highlight) 28%, transparent); color: var(--accent-highlight); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-primary) 22%, transparent);">
+                <div class="w-cur-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style="background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); box-shadow: none;">
                   ${renderWeatherIcon(c.icon, 'hero')}
                 </div>
               </div>
